@@ -1,5 +1,24 @@
 # Changelog
 
+## ct (development version)
+
+### Bug fixes
+
+- [`ct_spatial_coverage()`](https://stangandaho.github.io/ct/reference/ct_spatial_coverage.md):
+  the surface no longer stops at the outermost detection sites. The new
+  `margin` argument extends the grid by three bandwidths by default, so
+  coverage areas are larger than in earlier versions.
+- [`ct_independence()`](https://stangandaho.github.io/ct/reference/ct_independence.md):
+  with `species_column` or `site_column`, independence is now assessed
+  within each group. Previously the time of the last kept record carried
+  over from one group to the next, so the first record of a group could
+  be dropped ([\#1](https://github.com/stangandaho/ct/issues/1)).
+- [`ct_overlap_estimates()`](https://stangandaho.github.io/ct/reference/ct_overlap_estimates.md):
+  the `kmax` and `adjust` arguments are now passed to
+  [`overlap::overlapEst()`](https://rdrr.io/pkg/overlap/man/overlapEst.html);
+  they were ignored before and the defaults were always used
+  ([\#1](https://github.com/stangandaho/ct/issues/1)).
+
 ## ct 0.5.0
 
 CRAN release: 2026-10-21

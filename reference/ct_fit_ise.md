@@ -125,18 +125,18 @@ ct_fit_ise(data, deployment_data,
 #> 
 #> ── Instantaneous Sampling (ISE) Estimation ─────────────────────────────────────
 #> ℹ Running data checks
-#> [40ms]
+#> [45ms]
 #> 
 #> ℹ Building sampling occasions...
 #> ℹ Building encounter history...
 #> ℹ Running data checks
-#> ✔ Running data checks [49ms]
+#> ✔ Running data checks [46ms]
 #> 
 #> ℹ Building effort for each camera
-#> ✔ Building effort for each camera [39ms]
+#> ✔ Building effort for each camera [42ms]
 #> 
 #> ℹ Building encounter history
-#> ✔ Building encounter history [23ms]
+#> ✔ Building encounter history [32ms]
 #> 
 #> ℹ Calculating estimates...
 #> ✔ Estimation complete!

@@ -65,7 +65,7 @@ Howe, E. J., Buckland, S. T., Després-Einspenner, M., & Kühl, H. S.
 library(Distance)
 #> Loading required package: mrds
 #> This is mrds 3.0.1
-#> Built: R 4.6.0; ; 2026-04-24 22:38:47 UTC; unix
+#> Built: R 4.6.0; ; 2026-04-25 01:43:41 UTC; unix
 #> 
 #> Attaching package: ‘Distance’
 #> The following object is masked from ‘package:mrds’:

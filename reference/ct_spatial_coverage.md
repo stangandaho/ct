@@ -18,7 +18,8 @@ ct_spatial_coverage(
   mask = NULL,
   resolution,
   isopleth = 0.95,
-  n_boot = 200
+  n_boot = 200,
+  margin = 3
 )
 ```
 
@@ -80,6 +81,14 @@ ct_spatial_coverage(
 
   Integer. Bootstrap resamples for the standard error of
   \\\hat{\sigma}\\. Set to `0` to skip (default `200`).
+
+- margin:
+
+  Non-negative number. Distance added around the outermost detection
+  sites before the surface is computed, as a multiple of
+  \\\hat{\sigma}\\ (default `3`). This lets the surface fade out beyond
+  the outer cameras. Set to `0` to stop the grid at the outermost sites,
+  as in ct 0.5.0 and earlier.
 
 ## Value
 
@@ -192,6 +201,6 @@ spc$`Coverage stats`
 #> # A tibble: 1 × 5
 #>   `Spatial coverage` Sigma `Bandwidth SE` `Detection sites (n)` `Isopleth level`
 #>                <dbl> <dbl>          <dbl>                 <int>            <dbl>
-#> 1               33.9 1226.           164.                    13             0.95
+#> 1               82.8 1226.           164.                    13             0.95
 # }
 ```
