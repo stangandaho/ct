@@ -340,3 +340,88 @@
   #ct-ai-panel { width: 96vw; height: 90vh; }
   #ct-ai-toggle { right: 12px; bottom: 12px; }
 }
+
+
+/*
+ * Articles index (articles/index.html).
+ * Its sections have no "level" class, unlike the reference index and
+ * the article pages, so these rules leave those pages untouched.
+ */
+main {
+  --ct-art-accent: #8a6d52;
+  --ct-art-card: #faf7f3;
+  --ct-art-border: #e7ddd2;
+  --ct-art-muted: #6a737d;
+}
+
+[data-bs-theme="dark"] main {
+  --ct-art-accent: #e2cdb8;
+  --ct-art-card: #1f2329;
+  --ct-art-border: #343a42;
+  --ct-art-muted: #9aa4ae;
+}
+
+main > .section:not([class*="level"]) {
+  background: var(--ct-art-card);
+  border: 1px solid var(--ct-art-border);
+  border-radius: 6px;
+  padding: 1.1rem 1.4rem 0.6rem;
+  margin: 0 0 1.25rem;
+}
+
+main > .section:not([class*="level"]) > h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ct-art-accent);
+  margin: 0 0 0.25rem;
+}
+
+main > .section:not([class*="level"]) > .section-desc p {
+  color: var(--ct-art-muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+}
+
+main > .section:not([class*="level"]) > dl {
+  counter-reset: ct-article;
+  margin: 0;
+}
+
+main > .section:not([class*="level"]) > dl > dt {
+  counter-increment: ct-article;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-weight: 500;
+  padding: 0.35rem 0;
+}
+
+main > .section:not([class*="level"]) > dl > dt::before {
+  content: counter(ct-article) ".";
+  min-width: 1.2rem;
+  font-weight: 700;
+  color: var(--ct-art-accent);
+}
+
+/* No number when a group holds a single article */
+main > .section:not([class*="level"]) > dl > dt:only-of-type::before {
+  content: none;
+}
+
+main > .section:not([class*="level"]) > dl > dt > a {
+  text-decoration: none;
+}
+
+main > .section:not([class*="level"]) > dl > dt > a:hover {
+  text-decoration: underline;
+}
+
+main > .section:not([class*="level"]) > dl > dd {
+  margin: 0 0 0.35rem 1.85rem;
+  color: var(--ct-art-muted);
+  font-size: 0.92rem;
+}
+
+main > .section:not([class*="level"]) > dl > dd:empty {
+  display: none;
+}

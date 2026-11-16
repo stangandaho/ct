@@ -57,8 +57,6 @@ pak::pkg_install("ct")
 
 ## Citation
 
-If you use ct in your work, please cite:
-
 Gandaho, S. M., & Palencia, P. (2026). ct: An R package for camera trap
 data management and multi-method ecological analysis. *Methods in
 Ecology and Evolution*, 00, 1–13.
