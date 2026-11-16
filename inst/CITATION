@@ -1,0 +1,19 @@
+bibentry(
+  bibtype = "Article",
+  title = "ct: An R package for camera trap data management and multi-method ecological analysis",
+  author = c(
+    person(given = "Stanislas Mahussi", family = "Gandaho"),
+    person(given = "Pablo", family = "Palencia")
+  ),
+  journal = "Methods in Ecology and Evolution",
+  year = "2026",
+  volume = "00",
+  pages = "1--13",
+  doi = "10.1111/2041-210x.70444",
+  textVersion = paste(
+    "Gandaho, S. M., & Palencia, P. (2026).",
+    "ct: An R package for camera trap data management and multi-method ecological analysis.",
+    "Methods in Ecology and Evolution, 00, 1-13.",
+    "https://doi.org/10.1111/2041-210x.70444"
+  )
+)

@@ -29,6 +29,11 @@
 #'   the total kernel density - the standard 95 % kernel home range.
 #' @param n_boot Integer. Bootstrap resamples for the standard error of
 #'   \eqn{\hat{\sigma}}. Set to `0` to skip (default `200`).
+#' @param margin Non-negative number. Distance added around the outermost
+#'   detection sites before the surface is computed, as a multiple of
+#'   \eqn{\hat{\sigma}} (default `3`). This lets the surface fade out beyond the
+#'   outer cameras. Set to `0` to stop the grid at the outermost sites, as in
+#'   ct 0.5.0 and earlier.
 #'
 #' @details
 #' The term home range is typically associated with dynamic movement data, such as
@@ -133,7 +138,8 @@ ct_spatial_coverage <- function(data,
                                 mask = NULL,
                                 resolution,
                                 isopleth = 0.95,
-                                n_boot = 200) {
+                                n_boot = 200,
+                                margin = 3) {
 
   rlang::check_installed(c("sf", "terra"), reason = "to use `ct_spatial_coverage()`.")
 
@@ -157,6 +163,10 @@ ct_spatial_coverage <- function(data,
   n_boot <- as.integer(n_boot)
   if (is.na(n_boot) || n_boot < 0L)
     rlang::abort("`n_boot` must be a non-negative integer.")
+
+  if (!is.numeric(margin) || length(margin) != 1L ||
+      !is.finite(margin) || margin < 0)
+    rlang::abort("`margin` must be a single non-negative number.")
 
   # Prepare data: one row per unique detection site
   data <- data %>%
@@ -233,6 +243,15 @@ ct_spatial_coverage <- function(data,
 
   # Reference raster
   ref_rast <- terra::rast(terra::vect(sf_data), res = resolution)
+
+  # Without a margin the grid stops at the outermost sites and cuts the kernels
+  if (margin > 0) {
+    ref_rast <- terra::extend(
+      ref_rast,
+      terra::ext(ref_rast) + margin * sigma_hat,
+      snap = "out"
+    )
+  }
 
   if (!is.null(study_area)) {
     valid_study_area(study_area)

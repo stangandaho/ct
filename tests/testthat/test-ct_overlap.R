@@ -129,3 +129,13 @@ test_that("ct_overlap_matrix honours a forced ci_method and stays backward compa
   expect_match(res$ci["A", "B"], "^\\[[0-9.]+ ; [0-9.]+\\]$")
 })
 
+
+test_that("ct_overlap_estimates passes kmax and adjust to overlap::overlapEst", {
+  set.seed(42)
+  A <- runif(100, 1.2, 2 * pi)
+  B <- runif(100, 0.23, 2 * pi)
+  expect_equal(
+    ct_overlap_estimates(A, B, kmax = 1, adjust = 1, type = "Dhat1"),
+    overlap::overlapEst(A, B, kmax = 1, adjust = 1, n.grid = 128, type = "Dhat1")
+  )
+})

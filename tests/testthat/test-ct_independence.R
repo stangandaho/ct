@@ -59,3 +59,29 @@ test_that("ct_independence ambiguous date", {
                                    format = "%Y-%m-%d %H:%M:%S", threshold = 10))
 
 })
+
+test_that("ct_independence assesses each species and site group separately", {
+  dat <- dplyr::tibble(
+    species = c("A", "A", "B", "B"),
+    site = "S1",
+    datetimes = c("2025-01-01 10:00:00", "2025-01-01 10:40:00",
+                  "2025-01-01 10:20:00", "2025-01-01 11:30:00")
+  )
+  out <- ct_independence(dat, datetime = datetimes,
+                         format = "%Y-%m-%d %H:%M:%S",
+                         species_column = species, site_column = site)
+  expect_equal(nrow(out), 4)
+  expect_equal(out$species, c("A", "A", "B", "B"))
+
+  # within a group the threshold still applies, and one-row groups are kept
+  dat2 <- dplyr::tibble(
+    species = c("A", "A", "B"),
+    datetimes = c("2025-01-01 10:00:00", "2025-01-01 10:10:00",
+                  "2025-01-01 10:05:00")
+  )
+  out2 <- ct_independence(dat2, datetime = datetimes,
+                          format = "%Y-%m-%d %H:%M:%S",
+                          species_column = species)
+  expect_equal(nrow(out2), 2)
+  expect_equal(out2$species, c("A", "B"))
+})

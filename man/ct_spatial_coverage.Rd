@@ -14,7 +14,8 @@ ct_spatial_coverage(
   mask = NULL,
   resolution,
   isopleth = 0.95,
-  n_boot = 200
+  n_boot = 200,
+  margin = 3
 )
 }
 \arguments{
@@ -51,6 +52,12 @@ the total kernel density - the standard 95 \% kernel home range.}
 
 \item{n_boot}{Integer. Bootstrap resamples for the standard error of
 \eqn{\hat{\sigma}}. Set to \code{0} to skip (default \code{200}).}
+
+\item{margin}{Non-negative number. Distance added around the outermost
+detection sites before the surface is computed, as a multiple of
+\eqn{\hat{\sigma}} (default \code{3}). This lets the surface fade out beyond the
+outer cameras. Set to \code{0} to stop the grid at the outermost sites, as in
+ct 0.5.0 and earlier.}
 }
 \value{
 A named list with three elements:

@@ -148,35 +148,40 @@ ct_independence <- function(data = NULL,
   grouped_by <- c(site_column, species_column)
   grouped_by <- grouped_by[grouped_by != ""]
 
-  ##
-  .indep <- function(data) {
-    selected_rows <- c(1)
-    last_time <- data$datetime[1]
-    for (r in 2:nrow(data)) {
-      diff_time <- difftime(time1 = data$datetime[r],
-                            time2 = last_time, units = "secs")
+  # Positions of the independent records in a sorted vector of datetimes
+  .indep_rows <- function(times) {
+    if (length(times) < 2) return(seq_along(times))
+    selected_rows <- 1L
+    last_time <- times[1]
+    for (r in 2:length(times)) {
+      diff_time <- difftime(time1 = times[r], time2 = last_time, units = "secs")
       if (!is.na(diff_time) && abs(diff_time) >= threshold) {
         selected_rows <- c(selected_rows, r)
-        last_time <- data$datetime[r]
+        last_time <- times[r]
       }
     }
-    return(data[selected_rows, ])
+    selected_rows
   }
 
   if (length(grouped_by) > 0) {
     ## Confirm column presence
     missed_col_error(data = data, grouped_by)
 
+    # Assess independence separately within each site and/or species group
     data <- data %>%
+      dplyr::arrange(!!!rlang::syms(grouped_by), datetime)
+    groups <- data %>%
       dplyr::group_by(!!!rlang::syms(grouped_by)) %>%
-      dplyr::arrange(datetime, .by_group = TRUE) %>%
-      .indep() %>%
-      dplyr::ungroup() %>%
+      dplyr::group_indices()
+    keep <- unlist(lapply(split(seq_len(nrow(data)), groups),
+                          function(i) i[.indep_rows(data$datetime[i])]),
+                   use.names = FALSE)
+    data <- data[sort(keep), ] %>%
       dplyr::select(-original_datetime)
   } else {
     data <- data %>%
-      dplyr::arrange(datetime) %>%
-      .indep() %>%
+      dplyr::arrange(datetime)
+    data <- data[.indep_rows(data$datetime), ] %>%
       dplyr::select(-original_datetime)
   }
 

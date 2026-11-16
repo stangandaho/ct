@@ -21,7 +21,7 @@ visualizations.
 
 ## Key Features
 
-The `ct` package provides a comprehensive suite of 60+ functions covering the 
+The `ct` package provides a comprehensive suite of functions covering the 
 complete camera trap data analysis workflow. **Data management** capabilities include 
 filtering independent detections, timestamp correction, and interactive spatial validation.
 **Quality control** tools include detecting temporal gaps, 
@@ -36,7 +36,7 @@ occupancy modeling input preparation.
 
 <a href='https://stangandaho.github.io/ct/'><img src="https://raw.githubusercontent.com/stangandaho/ct/main/man/figures/ct_r_package_workflow.svg" align="centre"/></a>
 
-**For a full overview of all available functions, please visit the [ct website](https://stangandaho.github.io/ct/reference/index.html)**
+**For a full overview of all available functions, please visit the [ct website](https://stangandaho.github.io/ct/)**
 
 ## Installation:
 You can install *ct* directly from GitHub:
@@ -53,6 +53,13 @@ pak::pkg_install("stangandaho/ct")
 # Install ct from CRAN
 pak::pkg_install("ct")
 ```
+
+## Citation
+If you use ct in your work, please cite:
+
+Gandaho, S. M., & Palencia, P. (2026). ct: An R package for camera trap data 
+management and multi-method ecological analysis. *Methods in Ecology and Evolution*, 
+00, 1–13. https://doi.org/10.1111/2041-210x.70444
 
 ## Code of conduct
 Please note that this project is based on the [Contributor Covenant v2.1](https://github.com/stangandaho/ct/blob/main/CODE_OF_CONDUCT.md). 

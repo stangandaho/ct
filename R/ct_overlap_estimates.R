@@ -32,8 +32,8 @@ ct_overlap_estimates <- function(A,
 
   out <- overlap::overlapEst(A,
                              B,
-                             kmax = 3,
-                             adjust=c(0.8, 1, 4),
+                             kmax = kmax,
+                             adjust = adjust,
                              n.grid = n_grid,
                              type=type)
 
