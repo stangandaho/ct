@@ -1,6 +1,7 @@
 # Camera Trap R Package <a href="https://stangandaho.github.io/ct/"><img src="man/figures/logo.png" align="right" height="100" alt="ct website" /></a>
 
 <!-- badges: start -->
+[![DOI](https://img.shields.io/badge/DOI-10.1111%2F2041--210x.70444-orange)](https://doi.org/10.1111/2041-210x.70444)
 [![R-CMD-check](https://github.com/stangandaho/ct/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/stangandaho/ct/actions/workflows/R-CMD-check.yaml)
 [![codecov](https://codecov.io/gh/stangandaho/ct/graph/badge.svg?token=EPD6MHT0SG)](https://app.codecov.io/gh/stangandaho/ct)
 [![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/ct)](https://cran.r-project.org/package=ct)
@@ -55,11 +56,11 @@ pak::pkg_install("ct")
 ```
 
 ## Citation
-If you use ct in your work, please cite:
 
 Gandaho, S. M., & Palencia, P. (2026). ct: An R package for camera trap data 
 management and multi-method ecological analysis. *Methods in Ecology and Evolution*, 
 00, 1–13. https://doi.org/10.1111/2041-210x.70444
+
 
 ## Code of conduct
 Please note that this project is based on the [Contributor Covenant v2.1](https://github.com/stangandaho/ct/blob/main/CODE_OF_CONDUCT.md). 
