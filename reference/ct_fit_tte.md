@@ -145,18 +145,18 @@ ct_fit_tte(data,
 #> 
 #> ── Time-To-Event (TTE) Estimation ──────────────────────────────────────────────
 #> ℹ Running data checks
-#> [35ms]
+#> [26ms]
 #> 
 #> ℹ Building sampling occasions...
 #> ℹ Building encounter history...
 #> ℹ Running data checks
-#> ✔ Running data checks [43ms]
+#> ✔ Running data checks [27ms]
 #> 
 #> ℹ Building effort for each camera
-#> ✔ Building effort for each camera [31ms]
+#> ✔ Building effort for each camera [24ms]
 #> 
 #> ℹ Calculating TTE and censor
-#> ✔ Calculating TTE and censor [32ms]
+#> ✔ Calculating TTE and censor [24ms]
 #> 
 #> ℹ Fitting model...
 #> ✔ Estimation complete!

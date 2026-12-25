@@ -187,7 +187,6 @@ spc <- ct_spatial_coverage(
 
 # Plot coverage raster
 library(terra)
-#> terra 1.9.50
 terra::plot(spc$`Coverage raster`)
 
 

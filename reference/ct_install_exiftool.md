@@ -35,8 +35,8 @@ ct_install_exiftool(
 
   If installing ExifTool from a local "\*.zip" or ".tar.gz", supply the
   path to that file as a character string. With default value, `NULL`,
-  the function downloads ExifTool from <https://exiftool.org> and then
-  installs it.
+  the function downloads the current version of ExifTool (see
+  <https://exiftool.org>) from SourceForge and then installs it.
 
 - quiet:
 

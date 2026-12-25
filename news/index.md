@@ -18,6 +18,10 @@
   [`overlap::overlapEst()`](https://rdrr.io/pkg/overlap/man/overlapEst.html);
   they were ignored before and the defaults were always used
   ([\#1](https://github.com/stangandaho/ct/issues/1)).
+- [`ct_install_exiftool()`](https://stangandaho.github.io/ct/reference/ct_install_exiftool.md):
+  works again after ExifTool moved its download files to SourceForge
+  (error 404). Running it again now fully replaces an older version, and
+  slow connections have more time to finish the download.
 
 ## ct 0.5.0
 
