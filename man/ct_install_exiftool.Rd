@@ -26,8 +26,9 @@ machines and the Perl library on other operating systems.}
 
 \item{local_exiftool}{If installing ExifTool from a local "*.zip" or
 ".tar.gz", supply the path to that file as a character string. With
-default value, \code{NULL}, the function downloads ExifTool from
-\url{https://exiftool.org} and then installs it.}
+default value, \code{NULL}, the function downloads the current version of
+ExifTool (see \url{https://exiftool.org}) from SourceForge and then
+installs it.}
 
 \item{quiet}{Logical.  Should function should be chatty?}
 }

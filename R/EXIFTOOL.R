@@ -14,8 +14,9 @@
 ##'     machines and the Perl library on other operating systems.
 ##' @param local_exiftool If installing ExifTool from a local "*.zip" or
 ##'     ".tar.gz", supply the path to that file as a character string. With
-##'     default value, `NULL`, the function downloads ExifTool from
-##'     \url{https://exiftool.org} and then installs it.
+##'     default value, `NULL`, the function downloads the current version of
+##'     ExifTool (see \url{https://exiftool.org}) from SourceForge and then
+##'     installs it.
 ##' @param quiet Logical.  Should function should be chatty?
 ##' @return Called for its side effect
 ##' @export
@@ -68,7 +69,8 @@ ct_install_exiftool <- function(install_location = NULL,
 
     unzip(tmpfile, exdir = tmpdir)
     exif_dir <- dir(tmpdir, pattern = "exiftool-", full.names = TRUE)
-    file.copy(dir(exif_dir, full.names = TRUE), write_dir, recursive = TRUE)
+    file.copy(dir(exif_dir, full.names = TRUE), write_dir,
+              recursive = TRUE, overwrite = TRUE)
     file.rename(file.path(write_dir, "exiftool(-k).exe"),
                 file.path(write_dir, "exiftool.exe"))
   } else {
@@ -100,19 +102,25 @@ ct_install_exiftool <- function(install_location = NULL,
 download_exiftool <- function(win_exe = FALSE,
                               download_path = NULL,
                               quiet = FALSE) {
-  base_url <- "https://exiftool.org"
+  ## The version number is published on exiftool.org, the files on SourceForge
+  base_url <- "https://sourceforge.net/projects/exiftool/files"
 
-  ver <- readLines("https://exiftool.org/ver.txt", warn=FALSE)
-  exiftool_url <-
+  ver <- trimws(readLines("https://exiftool.org/ver.txt", n = 1, warn = FALSE))
+  exiftool_file <-
     if(win_exe & is_windows()) {
       platform <- ifelse(.Machine$sizeof.pointer == 8, "_64", "_32")
-      file.path(base_url, paste0("exiftool-", ver, platform, ".zip"))
+      paste0("exiftool-", ver, platform, ".zip")
     } else {
-      file.path(base_url, paste0("Image-ExifTool-", ver, ".tar.gz"))
+      paste0("Image-ExifTool-", ver, ".tar.gz")
     }
+  exiftool_url <- file.path(base_url, exiftool_file, "download")
   if (is.null(download_path)) {
-    download_path <- file.path(tempdir(), basename(exiftool_url))
+    download_path <- file.path(tempdir(), exiftool_file)
   }
+
+  ## The default limit of 60 seconds is too short on slow connections
+  old <- options(timeout = max(600, getOption("timeout")))
+  on.exit(options(old), add = TRUE)
 
   ## Attempt to download the file
   download.file(url = exiftool_url, destfile = download_path, quiet = quiet, mode = "wb")
